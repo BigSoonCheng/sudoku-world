@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sudoku",
+  "account_id": "19698a5f65ed826d3de050304700bbaa",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-12-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./.cloudflare/public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "SUDOKU_WORLD", "class_name": "SudokuWorld" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SudokuWorld"] }],
+  "observability": { "enabled": true, "head_sampling_rate": 0.1 }
+}

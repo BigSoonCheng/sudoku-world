@@ -1,0 +1,111 @@
+<div id="app">
+  <!-- 注册 / 登录 -->
+  <div id="authPage" class="fullpage hidden">
+    <div class="auth-box">
+      <div class="logo">🧩</div>
+      <h1>数独世界</h1>
+      <p class="muted">解开每一道谜题，慢慢长出属于你的世界</p>
+      <input id="authName" maxlength="12" placeholder="昵称（最长12个字符）" autocomplete="username">
+      <input id="authPwd" type="password" placeholder="密码" autocomplete="current-password">
+      <div id="authErr" class="err-text"></div>
+      <button class="btn block" id="btnLogin">登录</button>
+      <button class="btn secondary block" id="btnRegister">注册并开始</button>
+      <button class="btn ghost block" id="btnGuest">以游客身份进入</button>
+      <button class="link hidden" id="btnAuthCancel">← 返回当前账号</button>
+    </div>
+  </div>
+  <!-- 经验选择 -->
+  <div id="expPage" class="fullpage hidden">
+    <div class="auth-box">
+      <div class="logo">🎯</div>
+      <h1 style="font-size:22px">你玩过数独吗？</h1>
+      <p class="muted">我们会据此为你推荐起始难度</p>
+      <button class="exp-opt" data-exp="1"><span class="ei">🌱</span><span><b>新手</b><span class="muted">第一次接触数独，推荐「入门」</span></span></button>
+      <button class="exp-opt" data-exp="2"><span class="ei">🌿</span><span><b>中等</b><span class="muted">了解规则，偶尔会玩，推荐「容易」</span></span></button>
+      <button class="exp-opt" data-exp="3"><span class="ei">🌳</span><span><b>老手</b><span class="muted">经常玩，熟悉解题技巧，推荐「中等」</span></span></button>
+    </div>
+  </div>
+
+  <div class="marquee" id="marquee"><span class="mq-ic">📢</span><div class="mq-box" id="mqBox"></div></div>
+  <main>
+    <section class="page" id="page-me"></section>
+    <section class="page" id="page-world">
+      <div id="lanLobby"></div>
+      <div id="lanGame" class="game hidden">
+        <div class="game-head">
+          <button class="icon-btn" id="lanExit">✕ 退出</button>
+          <div class="gh-title" id="lanLevelName"></div>
+          <div class="gh-time">⏱ <span id="lanTime">00:00</span></div>
+          <button class="icon-btn" id="lanEmoteBtn" title="快捷表情">😊</button>
+          <button class="icon-btn settings-open-btn" title="设置" aria-label="设置">⚙️</button>
+        </div>
+        <div class="vs-progress" id="lanVs">
+          <div class="pg-row p1" id="lanMyRow"><span class="pg-name" id="lanMyName">我</span><div class="pg-bar"><i id="lanMyBar"></i></div><span class="pg-pct" id="lanMyPct">0%</span><span class="pg-fx" id="lanMyFx"></span></div>
+          <div class="pg-row p2" id="lanOppRow"><span class="pg-name" id="lanOppName">对手</span><div class="pg-bar"><i id="lanOppBar"></i></div><span class="pg-pct" id="lanOppPct">0%</span><span class="pg-fx" id="lanOppFx"></span></div>
+        </div>
+        <div class="game-stats"><span>错误 <b id="lanErr">0</b></span><span id="lanRoomInfo">先完成全部填写者获胜</span></div>
+        <div class="emote-bar hidden" id="lanEmotes"></div>
+        <div class="fx-line" id="lanEffect"></div>
+        <div class="board-wrap"><div class="board" id="lanBoard"></div><div class="peek-mask hidden" id="lanPeek"></div></div>
+        <div class="tools" id="lanTools">
+          <button class="tool" data-act="undo"><span class="ti">↶</span>撤销</button>
+          <button class="tool" data-act="redo"><span class="ti">↷</span>重做</button>
+          <button class="tool" data-act="erase"><span class="ti">⌫</span>擦除</button>
+          <button class="tool" data-act="note"><span class="ti">✎</span>备注</button>
+          <button class="tool" data-act="cand"><span class="ti">⊞</span>候选</button>
+        </div>
+        <div class="numpad" id="lanNumpad"></div>
+        <div class="props" id="lanProps"></div>
+        <div class="pet-yard hidden" id="lanYard"><canvas></canvas><div class="yard-ui" id="lanPet"></div></div>
+      </div>
+    </section>
+    <section class="page" id="page-peak">
+      <div id="peakSelect"></div>
+      <div id="peakGame" class="game hidden">
+        <div class="game-head">
+          <button class="icon-btn" id="peakBack">‹ 返回</button>
+          <div class="gh-title" id="peakLevelName"></div>
+          <div class="gh-time">⏱ <span id="peakTime">00:00</span></div>
+          <button class="icon-btn" id="peakPauseBtn" title="暂停 (P)">⏸</button>
+          <button class="icon-btn settings-open-btn" title="设置" aria-label="设置">⚙️</button>
+        </div>
+        <div class="game-stats">
+          <span>错误 <b id="peakErr">0/3</b></span>
+          <span>提示 <b id="peakHints">0</b></span>
+          <span>当前得分 <b id="peakScore">1000</b></span>
+        </div>
+        <div class="board-wrap">
+          <div class="board" id="peakBoard"></div>
+          <div class="pause-mask hidden" id="peakPause"><span>⏸ 已暂停</span><button class="btn" id="peakResume">继续游戏</button></div>
+        </div>
+        <div class="tip-box hidden" id="peakTip"><span id="peakTipText"></span><button class="x" id="peakTipClose">×</button></div>
+        <div class="tools" id="peakTools">
+          <button class="tool" data-act="undo"><span class="ti">↶</span>撤销</button>
+          <button class="tool" data-act="redo"><span class="ti">↷</span>重做</button>
+          <button class="tool" data-act="erase"><span class="ti">⌫</span>擦除</button>
+          <button class="tool" data-act="note"><span class="ti">✎</span>备注</button>
+          <button class="tool" data-act="hint"><span class="ti">💡</span>提示<span class="badge" id="peakHintBadge">0</span></button>
+          <button class="tool" data-act="think"><span class="ti">🧠</span>思路</button>
+          <button class="tool" data-act="cand"><span class="ti">⊞</span>候选</button>
+        </div>
+        <div class="numpad" id="peakNumpad"></div>
+        <div class="pet-yard hidden" id="peakYard"><canvas></canvas><div class="yard-ui" id="peakPet"></div></div>
+      </div>
+    </section>
+    <section class="page" id="page-shop"></section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab" data-tab="me"><span class="ic">👤</span>我的</button>
+    <button class="tab" data-tab="world"><span class="ic">🌐</span>世界对战</button>
+    <button class="tab" data-tab="peak"><span class="ic">🏔️</span>个人巅峰</button>
+    <button class="tab" data-tab="shop"><span class="ic">🛒</span>商城</button>
+  </nav>
+
+  <div id="modalMask" class="mask hidden"><div class="modal" id="modal"></div></div>
+  <div id="loading" class="mask hidden"><div class="spinner"></div><p>正在生成数独…</p></div>
+  <div id="toast" class="toast"></div>
+  <div class="fx-dim" id="fxDim"></div>
+  <canvas id="fxCanvas"></canvas>
+  <div id="fxLayer"></div>
+</div>

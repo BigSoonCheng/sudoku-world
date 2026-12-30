@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>数独世界 · 新版入口与数据迁移</title>
+  <style>
+    body{margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;background:#edf2e7;color:#304438;display:grid;place-items:center;min-height:100vh}
+    main{width:min(88%,520px);background:#fffef9;border:1px solid #d5dfcf;border-radius:22px;padding:28px;box-shadow:0 18px 50px #34543215}
+    h1{font-size:24px}p{font-size:14px;line-height:1.8}
+    button,a{display:block;box-sizing:border-box;width:100%;border:0;border-radius:12px;padding:12px;margin-top:12px;font:inherit;text-align:center;text-decoration:none;background:#487c5b;color:white;cursor:pointer}
+    button{background:#e5f0e7;color:#386b4e}#status{color:#78613e}
+  </style>
+</head>
+<body>
+<main>
+  <h1>🧩 数独世界</h1>
+  <p>请双击「启动数独世界.bat」，等待准备完成后会自动打开游戏。游戏过程中请保持启动窗口运行。账号和进度保存在数据库中，本页仅作为入口与旧数据导出工具。</p>
+  <a href="http://localhost:8080">进入新版数独世界</a>
+  <h2>迁移旧版数据</h2>
+  <p>如果以前双击 HTML 文件游玩，请用原来的浏览器、在原文件位置打开本页，导出旧数据，再在新版登录页点击「导入旧版游戏数据」。注册账号用原昵称和密码登录；游客选择对应进度进行迁移。</p>
+  <button id="export">导出当前浏览器的旧版数据</button>
+  <p id="status" role="status"></p>
+</main>
+<script>
+const status = document.getElementById('status');
+document.getElementById('export').onclick = async () => {
+  try {
+    const raw = JSON.parse(localStorage.getItem('sudoku_world_users') || '[]');
+    const users = Array.isArray(raw) ? raw.filter(user => user && typeof user.id === 'string' && typeof user.username === 'string') : [];
+    if (!users.length) { status.textContent = '当前浏览器没有找到旧版账号。请在原来游玩的浏览器和原文件位置导出。'; return; }
+    for (const user of users) {
+      if (typeof user.password === 'string' && user.password) {
+        if (!globalThis.crypto?.subtle) throw Error('当前浏览器无法安全导出旧密码，请使用支持 Web Crypto 的新版浏览器。');
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(user.password), 'PBKDF2', false, ['deriveBits']);
+        const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 160000 }, key, 256);
+        const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+        user.passwordSalt = hex(salt); user.passwordHash = hex(new Uint8Array(bits)); delete user.password;
+      }
+    }
+    const peakSaves = {};
+    for (const user of users) {
+      try { const value = localStorage.getItem('peak_save_' + user.id); if (value) peakSaves[user.id] = JSON.parse(value); } catch {}
+    }
+    const blob = new Blob([JSON.stringify({ format: 'sudoku-world-legacy', version: 1, users, peakSaves }, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob), link = document.createElement('a');
+    link.href = url; link.download = '数独世界-旧版数据.json'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = '已导出 ' + users.length + ' 个账号。请妥善保管备份，并在新版导入后使用原密码登录。';
+  } catch (error) { status.textContent = error.message || '导出失败，请稍后重试'; }
+};
+</script>
+</body>
+</html>

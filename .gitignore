@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.cloudflare/
+.wrangler/
+backups/
+备份/
+data/
+test-results/
+pets/
+*.log
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+.env.*
+!.env.example

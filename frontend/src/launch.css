@@ -1,0 +1,22 @@
+html, body, #root { width: 100%; min-height: 100%; }
+#root { height: 100%; }
+#legacy-mount { width: 100%; height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.launch-screen { width: 100%; min-height: 100%; display: grid; place-items: center; padding: 24px; }
+.launch-card { width: min(100%, 380px); text-align: center; background: #fffef9; border: 1px solid rgba(99,122,91,.14); border-radius: 24px; padding: 32px 24px; box-shadow: 0 20px 50px rgba(43,67,45,.12); }
+.launch-icon { font-size: 46px; margin-bottom: 8px; }
+.launch-card h1 { font-size: 24px; color: #304438; margin-bottom: 8px; }
+.launch-card p { color: #667468; font-size: 14px; line-height: 1.7; }
+.launch-card button { margin-top: 18px; border: 0; border-radius: 12px; padding: 11px 18px; color: white; font: inherit; background: linear-gradient(135deg,#487c5b,#39674c); cursor: pointer; }
+.react-auth { z-index: 100; }
+.react-modal-mask { position: absolute; inset: 0; z-index: 100; background: rgba(26,40,28,.45); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.react-modal { width: 100%; max-width: 380px; max-height: 90%; overflow: auto; border-radius: 20px; background: #fffef9; padding: 22px; box-shadow: 0 24px 70px rgba(26,40,28,.22); }
+.react-modal h2 { font-size: 20px; margin-bottom: 12px; color: #304438; }
+.react-modal>.btn { margin-top: 14px; }
+.react-modal .settings-form .btn { margin-top: 10px; }
+.react-inventory { position: absolute; top: 28px; bottom: calc(54px + env(safe-area-inset-bottom)); left: 0; right: 0; z-index: 20; background: var(--bg); overflow: auto; padding: 14px; }
+.logout-confirm { margin-top: 12px; font-size: 13px; line-height: 1.7; }
+.logout-confirm button { margin: 8px 6px 0 0; }
+.migration-import { text-align: center; }
+.save-warning { position: fixed; z-index: 150; top: 12px; left: 50%; transform: translateX(-50%); width: min(92%, 440px); display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 12px; background: #fff3cd; color: #725519; box-shadow: 0 4px 20px #0002; font-size: 12px; }
+.save-warning span { flex: 1; }
+.save-warning button { background: #fffef9; border: 1px solid #d8c799; border-radius: 7px; padding: 5px 7px; color: inherit; }
